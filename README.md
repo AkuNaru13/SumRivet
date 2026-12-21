@@ -103,4 +103,4 @@ Run these commands from the repository root after setup.
 
 [Community License](LICENSE.txt) · [Business use examples](COMMERCIAL_LICENSE.md) · [Brand guidelines](TRADEMARK.md)
 
-Copyright © 2026 [Akash Behera](https://github.com/AkuNaru13). All rights reserved.
+Copyright © 2026 [AkuNaru13](https://github.com/AkuNaru13). All rights reserved.
