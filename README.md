@@ -44,7 +44,7 @@ node --version
 npm.cmd --version
 ~~~
 
-Check that Python reports **3.13** and **64 bit** before continuing.
+Check that Python reports **3.13** and **64 bit** before continuing. If you have several Python versions, run `Get-Command python` to see which one setup will use. Reopen PowerShell after installing tools so it picks up PATH changes.
 
 ### 2. Clone the repository
 
@@ -63,7 +63,17 @@ Read the [setup script](scripts/setup.ps1) first. On a new machine, the followin
 .\scripts\setup.ps1 -RegisterProfile
 ~~~
 
-If this Windows account already has the profile, run `.\scripts\setup.ps1` instead. If isolation fails, stop and check the profile and setup output. Do not bypass the parser checks.
+If this Windows account already has the profile, run `.\scripts\setup.ps1` instead. The first run can take several minutes. Wait for **Local preview ready** before launching.
+
+<details>
+<summary>Troubleshoot setup</summary>
+
+- **PowerShell blocks the script.** Check `Get-ExecutionPolicy -List`. On a managed PC, ask your administrator for an approved way to run the reviewed script. Do not disable security controls.
+- **Wrong Python environment.** If the Python launcher lists 3.13 x64 in `py -0p`, you can run `py -3.13 -m venv .venv` in a fresh checkout before setup. Keep any existing workspace intact.
+- **Download interrupted.** Restore the connection and rerun the same setup command. Setup verifies the English OCR file and retries incomplete downloads. If the checksum still fails, stop and check access to `raw.githubusercontent.com`.
+- **Parser isolation failed.** Confirm that the Windows account running the app is the one that registered the profile. If registration was skipped and you have permission, rerun setup with `-RegisterProfile`. Do not bypass isolation.
+
+</details>
 
 ### 4. Launch SumRivet
 
@@ -71,7 +81,7 @@ If this Windows account already has the profile, run `.\scripts\setup.ps1` inste
 .\SumRivet.cmd
 ~~~
 
-The launcher opens a temporary session in your browser. Choose **Preview login** to enter the workspace, or **Preview signup** to see the tour and then **Open workspace**. These screens use sample credentials and do not create an account. For subsequent launches, open `SumRivet.cmd` directly.
+Keep the launcher window open while you work. The launcher opens a temporary session in your browser. Choose **Preview login** to enter the workspace, or **Preview signup** to see the tour and then **Open workspace**. These screens use sample credentials and do not create an account. For subsequent launches, open `SumRivet.cmd` directly. Start a new session from the launcher instead of bookmarking the temporary browser address.
 
 ## Try the sample
 
