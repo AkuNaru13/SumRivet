@@ -26,10 +26,10 @@ jobs:
           if ($output -notcontains 'Dedicated profile registered.') {
             throw 'Expected a new parser profile on a fresh runner.'
           }
-      - name: Check launcher, synthetic PDF processing and invoice arithmetic
-        run: .\.venv\Scripts\python.exe -m pytest -q tests/test_launcher.py tests/test_flow.py::test_flow tests/test_arithmetic.py
-      - name: Review a synthetic invoice in Edge
-        run: npm.cmd --prefix frontend test -- journey.spec.ts -g "local synthetic review"
+      - name: Run full Python suite with the isolated parser
+        run: .\.venv\Scripts\python.exe -m pytest -q --tb=short -W error::pytest.PytestUnhandledThreadExceptionWarning
+      - name: Run all browser journeys in Edge
+        run: npm.cmd --prefix frontend test -- --reporter=list
   checks:
     runs-on: windows-latest
     timeout-minutes: 20
@@ -45,7 +45,7 @@ jobs:
           node-version: '26'
           package-manager-cache: false
       - run: python -m scripts.check_history
-      - run: 'python -m pip install --only-binary=:all: -r requirements.lock'
+      - run: 'python -m pip install --only-binary=:all: -r requirements.txt'
       - run: python -m ruff check backend tests scripts
       - run: python -m ruff format --check backend tests scripts
       - run: python -m mypy --strict backend tests scripts

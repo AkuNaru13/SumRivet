@@ -2,7 +2,7 @@
 param([switch]$RegisterProfile)
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
-foreach ($file in @('backend/main.py','frontend/package-lock.json','requirements.lock','LICENSE.txt')) {
+foreach ($file in @('backend/main.py','frontend/package-lock.json','requirements.txt','LICENSE.txt')) {
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw 'Incomplete SumRivet source checkout.' }
 }
 foreach ($tool in @('node.exe','npm.cmd','npx.cmd')) {
@@ -38,7 +38,7 @@ if (-not (Test-Path -LiteralPath '.venv')) {
 }
 Confirm-SumRivetPython $python
 Write-Output 'Installing Python dependencies...'
-& $python -m pip install --only-binary=:all: -r requirements.lock
+& $python -m pip install --only-binary=:all: -r requirements.txt
 Confirm-LocalCommand
 & $python -m pip check
 Confirm-LocalCommand

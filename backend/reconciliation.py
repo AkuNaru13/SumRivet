@@ -568,8 +568,12 @@ def attach(app: FastAPI, persistent: bool) -> None:
                     },
                 )
             return JSONResponse(result)
-        except Invalid as exc:
-            return failure(422, "import", str(exc))
+        except Invalid:
+            return failure(
+                422,
+                "import",
+                "Check the GST form, period, template headers and invoice values.",
+            )
         except (ValueError, csv.Error, RecursionError):
             return failure(422, "import", "Check input file formats and encoding.")
         except (RuntimeError, OSError):

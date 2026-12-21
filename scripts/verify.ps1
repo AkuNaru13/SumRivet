@@ -49,7 +49,7 @@ if ($Release) {
     Confirm-LocalCheck
 }
 if ($Advisories) {
-    .venv\Scripts\python -m pip_audit -r requirements.lock --disable-pip --no-deps --cache-dir .cache/audit --progress-spinner off
+    .venv\Scripts\python -m pip_audit -r requirements.txt --disable-pip --no-deps --cache-dir .cache/audit --progress-spinner off
     Confirm-LocalCheck
     Push-Location frontend
     try {

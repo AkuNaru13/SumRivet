@@ -206,7 +206,9 @@ def test_scope(change: str) -> None:
         run(data, text, form="GSTR-2A" if change == "wrong form" else "GSTR-2B")
 
 
-def test_api_private_and_redacted(tmp_path: Path) -> None:
+def test_api_private_and_redacted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     app = create(tmp_path, 8181, "once")
     url = API + "/reconcile"
     payload = {"statement": TWO_B, "register": REGISTER, "form": "GSTR-2B"}
@@ -239,6 +241,15 @@ def test_api_private_and_redacted(tmp_path: Path) -> None:
         assert (
             client.post(url, json=payload | {"unexpected": "secret"}).status_code == 422
         )
+
+        def fail_import(body: Reconcile) -> None:
+            raise Invalid("synthetic-private-exception")
+
+        monkeypatch.setattr(reconciliation, "reconcile", fail_import)
+        rejected = client.post(url, json=payload)
+        assert rejected.status_code == 422
+        assert rejected.json()["code"] == "import"
+        assert "synthetic-private-exception" not in rejected.text
 
 
 def test_capacity_and_limits(tmp_path: Path) -> None:

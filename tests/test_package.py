@@ -8,6 +8,13 @@ from scripts.offline_setup import FILES, RENAMED, check_files
 from scripts.smoke_preview import verify
 
 
+def test_runtime_pins_are_monitored() -> None:
+    root = Path(__file__).resolve().parents[1]
+    pins = (root / "requirements.txt").read_text().splitlines()
+    runtime = (root / "runtime.lock").read_text().splitlines()
+    assert {line.split()[0] for line in runtime if line.strip()} <= set(pins)
+
+
 @pytest.fixture
 def manifest(tmp_path: Path) -> str:
     files = dict.fromkeys([*FILES, *RENAMED], b"demo")
