@@ -1,0 +1,135 @@
+{
+  "data": {
+    "gstin": "27ABCDE1234F1Z0",
+    "fp": "112026",
+    "b2b": [
+      {
+        "ctin": "29ABCDE1234F1ZW",
+        "inv": [
+          {
+            "inum": "SR-101",
+            "val": 1180,
+            "idt": "18-11-2026",
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 1000,
+                  "iamt": 180,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ],
+            "inv_typ": "R",
+            "rchrg": "N"
+          },
+          {
+            "inum": "SR-102",
+            "val": 1180.5,
+            "idt": "18-11-2026",
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 1000,
+                  "iamt": 180,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ],
+            "inv_typ": "R",
+            "rchrg": "N"
+          },
+          {
+            "inum": "SR-103",
+            "val": 1160,
+            "idt": "18-11-2026",
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 1000,
+                  "iamt": 160,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ],
+            "inv_typ": "R",
+            "rchrg": "N"
+          },
+          {
+            "inum": "SR-106",
+            "val": 1180,
+            "idt": "18-11-2026",
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 1000,
+                  "iamt": 180,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ],
+            "inv_typ": "R",
+            "rchrg": "N"
+          },
+          {
+            "inum": "SR-105",
+            "val": 1180,
+            "idt": "18-11-2026",
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 1000,
+                  "iamt": 180,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ],
+            "inv_typ": "R",
+            "rchrg": "N"
+          }
+        ]
+      }
+    ],
+    "b2ba": [
+      {
+        "ctin": "29ABCDE1234F1ZW",
+        "inv": [
+          {
+            "inum": "SR-105A",
+            "val": 1180,
+            "idt": "18-11-2026",
+            "itms": [
+              {
+                "num": 1,
+                "itm_det": {
+                  "txval": 1000,
+                  "iamt": 180,
+                  "camt": 0,
+                  "samt": 0,
+                  "csamt": 0
+                }
+              }
+            ],
+            "inv_typ": "R",
+            "rchrg": "N",
+            "oinum": "SR-105"
+          }
+        ]
+      }
+    ]
+  }
+}

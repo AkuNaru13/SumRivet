@@ -1,0 +1,28 @@
+name: Source checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: python -m scripts.check_history
+      - run: python -m pip install --only-binary=:all: -r requirements.lock
+      - run: python -m ruff check backend tests scripts
+      - run: python -m ruff format --check backend tests scripts
+      - run: python -m mypy --strict backend tests scripts
+      - run: npm.cmd --prefix frontend ci --ignore-scripts --no-audit --no-fund
+      - run: npm.cmd --prefix frontend run format:check
+      - run: npm.cmd --prefix frontend run lint
+      - run: npm.cmd --prefix frontend run build
+      - run: python -m pytest -q tests/test_package.py tests/test_arithmetic.py -m "not integration"

@@ -1,0 +1,95 @@
+{
+  "data": {
+    "gstin": "27ABCDE1234F1Z0",
+    "rtnprd": "112026",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "29ABCDE1234F1ZW",
+          "inv": [
+            {
+              "inum": "SR-101",
+              "val": 1180,
+              "dt": "18-11-2026",
+              "txval": 1000,
+              "igst": 180,
+              "cgst": 0,
+              "sgst": 0,
+              "cess": 0,
+              "typ": "R",
+              "rev": "N"
+            },
+            {
+              "inum": "SR-102",
+              "val": 1180.5,
+              "dt": "18-11-2026",
+              "txval": 1000,
+              "igst": 180,
+              "cgst": 0,
+              "sgst": 0,
+              "cess": 0,
+              "typ": "R",
+              "rev": "N"
+            },
+            {
+              "inum": "SR-103",
+              "val": 1160,
+              "dt": "18-11-2026",
+              "txval": 1000,
+              "igst": 160,
+              "cgst": 0,
+              "sgst": 0,
+              "cess": 0,
+              "typ": "R",
+              "rev": "N"
+            },
+            {
+              "inum": "SR-106",
+              "val": 1180,
+              "dt": "18-11-2026",
+              "txval": 1000,
+              "igst": 180,
+              "cgst": 0,
+              "sgst": 0,
+              "cess": 0,
+              "typ": "R",
+              "rev": "N"
+            },
+            {
+              "inum": "SR-105",
+              "val": 1180,
+              "dt": "18-11-2026",
+              "txval": 1000,
+              "igst": 180,
+              "cgst": 0,
+              "sgst": 0,
+              "cess": 0,
+              "typ": "R",
+              "rev": "N"
+            }
+          ]
+        }
+      ],
+      "b2ba": [
+        {
+          "ctin": "29ABCDE1234F1ZW",
+          "inv": [
+            {
+              "inum": "SR-105A",
+              "val": 1180,
+              "dt": "18-11-2026",
+              "txval": 1000,
+              "igst": 180,
+              "cgst": 0,
+              "sgst": 0,
+              "cess": 0,
+              "typ": "R",
+              "rev": "N",
+              "oinum": "SR-105"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

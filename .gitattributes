@@ -1,0 +1,5 @@
+*.pdf binary
+*.xlsx binary
+*.png binary
+# Keep Vite's HTML injection identical across Windows and LF checkouts.
+frontend/index.html text eol=lf

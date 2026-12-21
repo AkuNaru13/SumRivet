@@ -1,0 +1,19 @@
+SumRivet Source-Available Community License 1.0
+
+Copyright © 2026 the individual author of SumRivet. All rights reserved.
+
+Scope. This license covers the original SumRivet source code, documentation and artwork, including the folded S logo, wordmark and favicon, supplied with this notice. The copyright holder retains ownership. Third-party materials remain under their own licenses. Nothing here limits rights that applicable law protects.
+
+Permission. Subject to these terms, the holder grants each individual and organization a worldwide, royalty-free, non-exclusive, non-transferable license for the copyright term to inspect, copy, build, run and modify this version for personal use, education, research or internal business use at any size. You may provide copies privately to personnel and contractors acting solely on your behalf and bound by these limits. No other sublicensing is permitted.
+
+Client work. Chartered accountants, accounting firms and other professional advisers may use the software internally to provide paid client services and deliver reviewed reports and results. You may charge for your expertise, training and support. Clients may receive the outputs, but this permission does not grant them access to your instance. You retain your rights in your inputs and outputs.
+
+Restrictions. Without separate written permission, do not sell, rent, sublicense, redistribute or bundle the software or modified versions, whether paid or free. Do not sell access, operate a hosted service or API for third parties, or use the software or its parts to build or provide a competing software product or service. These restrictions apply to use of this software, not to independent work that does not use it.
+
+Branding. Keep copyright, license and attribution notices intact. Do not rebrand or white-label the software, remove or replace its product identity, or suggest endorsement. Mark modifications clearly as unofficial. You may reproduce the name and artwork as part of permitted copies and refer to SumRivet truthfully. No other trademark license is granted.
+
+Collaboration. You may use GitHub's public repository features under its applicable terms, including viewing and forking. You may publish changes in a clearly unofficial GitHub fork for submitting contributions upstream, preserving this license and all notices. These exceptions do not authorize separate downloads of repackaged builds or commercial distribution.
+
+Termination. If you breach these terms, your permissions end automatically. Stop using and distributing the software and remove unauthorized copies, subject to legal retention duties. These terms do not require you to delete your own records. The holder may reinstate permission in writing.
+
+Preview and disclaimer. Use synthetic documents while evaluating this preview. Verify results independently. No output establishes tax eligibility, compliance or payment authority. The software is provided as is, without warranties of accuracy, fitness, merchantability or non-infringement. To the extent permitted by law, the holder disclaims liability for losses arising from use, including data loss, incorrect calculations and business interruption. No support or updates are promised.
