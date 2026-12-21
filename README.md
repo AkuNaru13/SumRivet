@@ -96,6 +96,8 @@ For three-way matching, use the [sample purchase order, invoice and receipt](exa
 
 ## Development
 
+For a first installation in a disposable Windows 11 VM, follow the [clean guest checklist](docs/WINDOWS_11_CHECK.md). The hosted Windows Server job checks a different operating system.
+
 Run these commands from the repository root after setup.
 
 | Task | PowerShell command |
