@@ -26,6 +26,10 @@ jobs:
           if ($output -notcontains 'Dedicated profile registered.') {
             throw 'Expected a new parser profile on a fresh runner.'
           }
+      - name: Diagnose synthetic isolation probe on setup failure
+        if: failure() && hashFiles('.cache/parser/python.exe') != ''
+        run: |
+          .\.venv\Scripts\python.exe -c "from backend.isolation import run; import json, pathlib; data=json.dumps([str(pathlib.Path('README.md').resolve()), 1]).encode(); print(repr(run(data, probe=True)[:300]))"
       - name: Check launcher, synthetic PDF processing and invoice arithmetic
         run: .\.venv\Scripts\python.exe -m pytest -q tests/test_launcher.py tests/test_flow.py::test_flow tests/test_arithmetic.py
       - name: Review a synthetic invoice in Edge
