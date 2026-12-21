@@ -6,6 +6,12 @@ Review supplier invoices and reconcile GST statements on a Windows workstation. 
 
 [Community license](LICENSE.txt) · [Business use](COMMERCIAL_LICENSE.md) · [Known limitations](KNOWN_ISSUES.md) · [Security](SECURITY.md)
 
+## Can I use SumRivet for free?
+
+Yes. You can download the source, build it and run it locally on your own Windows PC. You can also adapt it for personal use or internal work at a business of any size. CA firms can charge clients for professional services and share reviewed reports.
+
+Keep the SumRivet name and copyright notices. Without written permission, you cannot rename the app, sell the original or a modified version, or charge others for access. For example, replacing the logo and selling your fork as a subscription app is prohibited. The [Community License](LICENSE.txt) sets out the full terms.
+
 ## What you can review
 
 - Compare invoices against purchase orders and goods receipt notes.
@@ -13,7 +19,7 @@ Review supplier invoices and reconcile GST statements on a Windows workstation. 
 - Match local GSTR-2A and GSTR-2B files against purchase registers.
 - Assign discrepancies, track deadlines and prepare management reports.
 
-The license allows free internal business use at any organization size and professional accounting work for clients. It reserves resale, rebranding and competing hosted services. The current preview has outstanding security, recovery and accessibility checks. Keep real financial records out of testing. A matching result cannot establish payment approval, registration or tax eligibility.
+The current preview has outstanding security, recovery and accessibility checks. Keep real financial records out of testing. A matching result cannot establish payment approval, registration or tax eligibility.
 
 ## Build from source
 
