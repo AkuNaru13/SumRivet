@@ -95,8 +95,10 @@ class Capabilities(c.Structure):
     _fields_ = [("sid", P), ("caps", P), ("count", w.DWORD), ("reserved", w.DWORD)]
 
 
-def spawn(stdin: int, stdout: int, job: int, probe: bool, xlsx: bool = False) -> P:
-    handles = (P * 2)(stdin, stdout)
+def spawn(
+    stdin: int, stdout: int, stderr: int, job: int, probe: bool, xlsx: bool = False
+) -> P:
+    handles = (P * 3)(stdin, stdout, stderr)
     sid = container_sid()
     caps = Capabilities(sid, None, 0, 0)
     size = SIZE()
@@ -115,7 +117,7 @@ def spawn(stdin: int, stdout: int, job: int, probe: bool, xlsx: bool = False) ->
             flags=256,
             stdin=stdin,
             stdout=stdout,
-            stderr=stdout,
+            stderr=stderr,
             attrs=c.addressof(attrs),
         )
         pi = Process()
@@ -187,9 +189,18 @@ def run(
     try:
         os.set_inheritable(ri, True)
         os.set_inheritable(wo, True)
-        proc = spawn(
-            msvcrt.get_osfhandle(ri), msvcrt.get_osfhandle(wo), int(job), probe, xlsx
-        )
+        # Python startup warnings can precede the worker's binary or JSON reply.
+        # Never mix diagnostics with that reply or log private document data.
+        with open(os.devnull, "wb") as diagnostics:
+            os.set_inheritable(diagnostics.fileno(), True)
+            proc = spawn(
+                msvcrt.get_osfhandle(ri),
+                msvcrt.get_osfhandle(wo),
+                msvcrt.get_osfhandle(diagnostics.fileno()),
+                int(job),
+                probe,
+                xlsx,
+            )
     except OSError:
         os.close(wi)
         os.close(ro)
