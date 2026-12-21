@@ -1,8 +1,35 @@
 name: Source checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  first-install:
+    name: First install (Windows Server 2025)
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Install and require first-time AppContainer registration
+        run: |
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          .\scripts\setup.ps1 -RegisterProfile | Tee-Object -Variable output
+          if ($output -notcontains 'Dedicated profile registered.') {
+            throw 'Expected a new parser profile on a fresh runner.'
+          }
+      - name: Check launcher, synthetic PDF processing and invoice arithmetic
+        run: .\.venv\Scripts\python.exe -m pytest -q tests/test_launcher.py tests/test_flow.py::test_flow tests/test_arithmetic.py
+      - name: Review a synthetic invoice in Edge
+        run: npm.cmd --prefix frontend test -- journey.spec.ts -g "local synthetic review"
   checks:
     runs-on: windows-latest
     timeout-minutes: 20

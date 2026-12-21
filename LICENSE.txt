@@ -1,6 +1,6 @@
 SumRivet Source-Available Community License 1.0
 
-Copyright © 2026 AkuNaru13. All rights reserved.
+Copyright © 2026 SumRivet. All rights reserved.
 
 Scope. This license covers the original SumRivet source code, documentation and artwork, including the folded S logo, wordmark and favicon, supplied with this notice. The copyright holder retains ownership. Third-party materials remain under their own licenses. Nothing here limits rights that applicable law protects.
 
