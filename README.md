@@ -1,45 +1,106 @@
 # SumRivet
 
-Created by [Akash Behera](https://github.com/AkuNaru13) · [Copyright © 2026 Akash Behera. All rights reserved.](LICENSE.txt)
+[![Windows source checks](https://github.com/AkuNaru13/SumRivet/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/AkuNaru13/SumRivet/actions/workflows/checks.yml)
+![Windows 11 x64](https://img.shields.io/badge/Windows_11-x64-2563eb)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776ab)
+[![Source available](https://img.shields.io/badge/License-Source_available-047857)](LICENSE.txt)
 
-Review supplier invoices and reconcile GST statements on a Windows workstation. SumRivet links extracted values to the original page, checks arithmetic and highlights discrepancies for a person to review.
+**Review supplier invoices and reconcile GST statements on your Windows PC.** SumRivet puts the original invoice beside the calculation, so you can trace a discrepancy back to the printed amount. Documents are processed locally.
 
-**Source-available developer preview · Windows 11 x64 · Synthetic data only during testing**
+[Install on Windows](#install-on-windows) · [Try the sample](#try-the-sample) · [Features](#features) · [License](#license)
 
-[Community license](LICENSE.txt) · [Business use](COMMERCIAL_LICENSE.md) · [Known limitations](KNOWN_ISSUES.md) · [Security](SECURITY.md)
+![SumRivet invoice review in dark mode with the original invoice and a ₹10 difference in the grand total](docs/screenshots/review.png)
 
-## Can I use SumRivet for free?
+The sample invoice shows **₹1,131.00**. The line items and tax add up to **₹1,121.00**. SumRivet flags the ₹10 difference and highlights the printed total for review.
 
-Yes. You can download the source, build it and run it locally on your own Windows PC. You can also adapt it for personal use or internal work at a business of any size. CA firms can charge clients for professional services and share reviewed reports.
+> [!IMPORTANT]
+> **Developer preview.** Use synthetic documents only. Independent security, recovery and accessibility checks are still pending. A matching result cannot establish payment approval, GST registration or tax eligibility.
 
-Keep the SumRivet name and copyright notices. Without written permission, you cannot rename the app, sell the original or a modified version, or charge others for access. For example, replacing the logo and selling your fork as a subscription app is prohibited. The [Community License](LICENSE.txt) sets out the full terms.
+## Features
 
-## What you can review
+| Task | What you can do |
+| --- | --- |
+| Review invoices | Import PDFs, JPGs and PNGs. Check extracted fields against page evidence and correct them before validation. |
+| Check arithmetic | Compare line totals, discounts, tax components and the grand total using decimal arithmetic. Add workspace policy rules. |
+| Match purchases | Compare an invoice with a purchase order and goods receipt notes using configurable quantity and price tolerances. |
+| Reconcile GST | Compare local GSTR-2A or GSTR-2B statements with a purchase register. Investigate missing invoices and mismatched values. |
+| Manage discrepancies | Assign reviewers, set priorities and deadlines, and track aging and resolution times. |
+| Share findings | Export evidence packs and management reports. Review [download privacy](PRIVACY.md) before exporting. |
 
-- Compare invoices against purchase orders and goods receipt notes.
-- Check totals, discounts and tax components alongside the original evidence.
-- Match local GSTR-2A and GSTR-2B files against purchase registers.
-- Assign discrepancies, track deadlines and prepare management reports.
+![Light dashboard showing invoice counts by review status and a searchable list of synthetic documents](docs/screenshots/dashboard-light.png)
 
-The current preview has outstanding security, recovery and accessibility checks. Keep real financial records out of testing. A matching result cannot establish payment approval, registration or tax eligibility.
+## Install on Windows
 
-## Build from source
+This repository ships source code. The first setup downloads dependencies and English OCR data from PyPI, npm and GitHub. No paid API key or cloud account is required.
 
-Use a fresh, short, private NTFS path and a regular Windows account with full CPython 3.13 x64, Node 26, npm 11 and PowerShell. Edge is used for browser tests. Review [setup](scripts/setup.ps1) before running it. Installation contacts PyPI, npm and the Tesseract model repository. The first command registers a persistent per-user Windows AppContainer named InvoiceGuard.Private.Parser and prepares a restricted parser. Run it only if authorized to make that change. Omit `-RegisterProfile` if this profile already exists.
+### 1. Check your tools
+
+Use **Windows 11 x64** and PowerShell under your regular Windows account. Install [Git for Windows](https://git-scm.com/downloads/win), [CPython 3.13 x64](https://www.python.org/downloads/windows/) and [Node.js 26 with npm 11](https://nodejs.org/en/download). Use the full Python installation. Edge is required for browser tests.
+
+~~~powershell
+git --version
+python -c "import sys, struct; print(sys.version, struct.calcsize('P') * 8, 'bit')"
+node --version
+npm.cmd --version
+~~~
+
+Check that Python reports **3.13** and **64 bit** before continuing.
+
+### 2. Clone the repository
+
+Start in a private, writable folder on a local NTFS drive. Keep the path short and outside shared or cloud-synced folders.
+
+~~~powershell
+git clone https://github.com/AkuNaru13/SumRivet.git
+cd SumRivet
+~~~
+
+### 3. Prepare the isolated document parser
+
+Read the [setup script](scripts/setup.ps1) first. On a new machine, the following command registers a persistent Windows AppContainer named `InvoiceGuard.Private.Parser` under your user account. It also creates the Python environment, prepares the restricted parser, checks isolation and builds the interface.
 
 ~~~powershell
 .\scripts\setup.ps1 -RegisterProfile
+~~~
+
+If this Windows account already has the profile, run `.\scripts\setup.ps1` instead. If isolation fails, stop and check the profile and setup output. Do not bypass the parser checks.
+
+### 4. Launch SumRivet
+
+~~~powershell
 .\SumRivet.cmd
 ~~~
 
-The desktop launcher opens a temporary session in your local browser. Choose **Invoice**, open [the synthetic invoice](examples/invoice.pdf), check proposed fields against the page and validate. Next try [offsetting errors](examples/offsetting-errors.pdf). The tax components should disagree even though the differences cancel out. Close the session from the app.
+The launcher opens a temporary session in your browser. Choose **Preview login** to enter the workspace, or **Preview signup** to see the tour and then **Open workspace**. These screens use sample credentials and do not create an account. For subsequent launches, open `SumRivet.cmd` directly.
 
-For reconciliation, compare [register.csv](examples/gst/register.csv) with [gstr2b.json](examples/gst/gstr2b.json). Use [these examples](examples/three-way) for purchase orders and receipts. See [GST rule scope](docs/GST_RULES.md).
+## Try the sample
+
+![Document workspace showing Choose file and Review sample in the Add a document panel](docs/screenshots/workspace.png)
+
+1. Select **Review sample** in the document workspace.
+2. Choose **Validate invoice**. Compare the expected and printed totals with the highlighted amount.
+3. Return to **All documents** and try [offsetting-errors.pdf](examples/offsetting-errors.pdf). Check how two tax errors can cancel each other out in the total.
+4. Close the session from the app when you finish.
+
+For three-way matching, use the [sample purchase order, invoice and receipt](examples/three-way). For GST reconciliation, compare [register.csv](examples/gst/register.csv) with [gstr2b.json](examples/gst/gstr2b.json). See [GST rule coverage](docs/GST_RULES.md) and [known limitations](KNOWN_ISSUES.md).
 
 ## Development
 
-From a Git checkout after setup, run `.\scripts\verify.ps1 -Quick` for fast checks or `.\scripts\verify.ps1` for the full local suite. Refresh the worker with `.\.venv\Scripts\python.exe -m backend.prepare` after parser changes. Run `npm.cmd --prefix frontend run build` after browser or license changes.
+Run these commands from the repository root after setup.
 
-This repository provides source. Offline package tools and pilot guides are for local rehearsals only. No binary distribution is authorized.
+| Task | PowerShell command |
+| --- | --- |
+| Run quick checks | `.\scripts\verify.ps1 -Quick` |
+| Run the full local test suite | `.\scripts\verify.ps1` |
+| Rebuild after changing the interface or license | `npm.cmd --prefix frontend run build` |
+| Refresh the worker after parser changes | `.\.venv\Scripts\python.exe -m backend.prepare` |
 
-[Privacy](PRIVACY.md) · [Contributions](CONTRIBUTING.md) · [Brand use](TRADEMARK.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Privacy](PRIVACY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+## License
+
+**Free local use** for individuals and businesses of any size. CA firms may charge for professional services and share reviewed reports with clients. Keep the SumRivet name and copyright notices. Resale, rebranding, binary redistribution and competing hosted services require separate written permission. Offline package tools are for local rehearsals only.
+
+[Community License](LICENSE.txt) · [Business use examples](COMMERCIAL_LICENSE.md) · [Brand guidelines](TRADEMARK.md)
+
+Copyright © 2026 [Akash Behera](https://github.com/AkuNaru13). All rights reserved.
