@@ -1,5 +1,7 @@
 # SumRivet
 
+Created by [Akash Behera](https://github.com/AkuNaru13) · [Copyright © 2026 Akash Behera. All rights reserved.](LICENSE.txt)
+
 Review supplier invoices and reconcile GST statements on a Windows workstation. SumRivet links extracted values to the original page, checks arithmetic and highlights discrepancies for a person to review.
 
 **Source-available developer preview · Windows 11 x64 · Synthetic data only during testing**
